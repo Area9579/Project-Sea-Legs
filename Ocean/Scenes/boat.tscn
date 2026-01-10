@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://0pojpjul1uok"]
+
+[ext_resource type="Script" uid="uid://dl4yknhcbah0c" path="res://Ocean/Scripts/buoyant_object_3d.gd" id="1_ppvc2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ppvc2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jcvbr"]
+
+[node name="Boat" type="Node3D" node_paths=PackedStringArray("probe_container", "buoyant_object")]
+script = ExtResource("1_ppvc2")
+probe_container = NodePath("RigidBody3D/ProbeContainer")
+buoyant_object = NodePath("RigidBody3D")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("BoxMesh_ppvc2")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("BoxShape3D_jcvbr")
+
+[node name="ProbeContainer" type="Node3D" parent="RigidBody3D"]
+
+[node name="Marker3D" type="Marker3D" parent="RigidBody3D/ProbeContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011119425, -0.530259, 0.028978884)
+
+[node name="Marker3D2" type="Marker3D" parent="RigidBody3D/ProbeContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007194042, -0.0032422543, -0.51119244)
+
+[node name="Marker3D3" type="Marker3D" parent="RigidBody3D/ProbeContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005706191, -0.0005133152, 0.52875984)
+
+[node name="Marker3D4" type="Marker3D" parent="RigidBody3D/ProbeContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5013839, -0.0050470233, -0.05997485)
+
+[node name="Marker3D5" type="Marker3D" parent="RigidBody3D/ProbeContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0015333891, 0.50367564, -0.0025148988)
+
+[node name="Marker3D6" type="Marker3D" parent="RigidBody3D/ProbeContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.528736, 0.0073999763, -0.0025148988)

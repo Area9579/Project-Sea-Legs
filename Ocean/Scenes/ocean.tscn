@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3 uid="uid://cba6x22mhhs5i"]
+
+[ext_resource type="Shader" uid="uid://bscll34pkfcxd" path="res://Ocean/Shader/gerstner_waves.gdshader" id="1_awk1u"]
+[ext_resource type="Script" uid="uid://clgju2pa32761" path="res://Ocean/Scripts/ocean.gd" id="2_tshes"]
+[ext_resource type="PackedScene" uid="uid://0pojpjul1uok" path="res://Ocean/Scenes/boat.tscn" id="3_hdf4x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tshes"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_awk1u")
+shader_parameter/time = 0.0
+shader_parameter/height_scale = 1.0
+shader_parameter/beer_factor = 0.8
+shader_parameter/_DepthGradientShallow = Color(0.15539804, 0.3931095, 0.40680975, 0.7254902)
+shader_parameter/_DepthGradientDeep = Color(0.123590894, 0.20667776, 0.28022656, 0.7490196)
+shader_parameter/_DepthMaxDistance = 1.0
+shader_parameter/_DepthFactor = 1.0
+shader_parameter/water_colour = Color(0, 0, 0, 1)
+shader_parameter/deep_water_colour = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j5sfs"]
+material = SubResource("ShaderMaterial_tshes")
+size = Vector2(100, 100)
+subdivide_width = 100
+subdivide_depth = 100
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tshes"]
+sky_top_color = Color(0.22117919, 0.27090725, 0.33715904, 1)
+sky_curve = 0.037499975
+ground_bottom_color = Color(0.14547974, 0.17529598, 0.22996482, 1)
+ground_curve = 0.027320778
+
+[sub_resource type="Sky" id="Sky_hdf4x"]
+sky_material = SubResource("ProceduralSkyMaterial_tshes")
+
+[sub_resource type="Environment" id="Environment_810b7"]
+background_mode = 2
+sky = SubResource("Sky_hdf4x")
+reflected_light_source = 2
+glow_enabled = true
+glow_strength = 0.61
+glow_blend_mode = 1
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Ocean" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_j5sfs")
+script = ExtResource("2_tshes")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9128057, 0.4083942, 0, -0.4083942, 0.9128057, 0.69379234, 7.428774, 15.626177)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D"]
+light_color = Color(0.95652205, 0.77306473, 0.47290188, 1)
+light_energy = 8.146
+omni_range = 53.005714
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.251916, 0)
+light_color = Color(0.95652205, 0.77306473, 0.47290188, 1)
+light_energy = 8.146
+omni_range = 53.005714
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_810b7")
+
+[node name="Boat" parent="." node_paths=PackedStringArray("water_plane") instance=ExtResource("3_hdf4x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2548437, 0)
+water_plane = NodePath("../Ocean")
